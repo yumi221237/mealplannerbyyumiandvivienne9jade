@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MealPop 🍓</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff8f0;
+    color: #333;
+}
+
+
+/* ================= HEADER ================= */
+
+header {
+    background: linear-gradient(135deg, #ff7fa3, #ffb3c6);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #0002;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    opacity: 0.8;
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: #ffe5ec;
+}
+
+.hero h1 {
+    font-size: 60px;
+    color: #ff477e;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+.hero-food {
+    font-size: 45px;
+    margin-bottom: 15px;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* ================= BUTTONS ================= */
+
+button {
+    border: none;
+    background: #ff477e;
+    color: white;
+    padding: 12px 23px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #e83e70;
+}
+
+.secondary-button {
+    background: white;
+    color: #ff477e;
+    border: 2px solid #ff477e;
+}
+
+.secondary-button:hover {
+    background: #ffe5ec;
+}
+
+
+/* ================= SECTIONS ================= */
+
+section {
+    padding: 60px 7%;
+}
+
+section h2 {
+    text-align: center;
+    color: #ff477e;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+
+/* ================= PLANNER ================= */
+
+.planner-controls {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.planner {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+}
+
+.day {
+    background: white;
+    border-radius: 18px;
+    padding: 15px;
+    min-height: 250px;
+    box-shadow: 0 5px 15px #00000012;
+}
+
+.day h3 {
+    text-align: center;
+    color: #ff477e;
+    margin-bottom: 15px;
+}
+
+.meal {
+    background: #fff0f4;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+    position: relative;
+}
+
+.meal:hover {
+    transform: scale(1.03);
+    background: #ffd6e2;
+}
+
+.meal-name {
+    padding-right: 5px;
+}
+
+.delete-meal {
+    float: right;
+    background: none;
+    color: #ff477e;
+    padding: 0;
+    font-size: 13px;
+}
+
+.delete-meal:hover {
+    background: none;
+    transform: scale(1.2);
+}
+
+.add-meal {
+    background: #f3f3f3;
+    color: #777;
+    text-align: center;
+}
+
+.add-meal:hover {
+    background: #ffe5ec;
+    color: #ff477e;
+}
+
+
+/* ================= SURPRISE ================= */
+
+.surprise {
+    text-align: center;
+    background: #fff0b8;
+    border-radius: 25px;
+    padding: 40px;
+    max-width: 700px;
+    margin: auto;
+    box-shadow: 0 5px 15px #00000010;
+}
+
+.surprise h3 {
+    font-size: 22px;
+}
+
+#randomMeal {
+    font-size: 30px;
+    margin: 25px 0;
+    color: #ff477e;
+    font-weight: bold;
+    min-height: 40px;
+}
+
+
+/* ================= RECIPES ================= */
+
+.recipes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.recipe {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 15px #00000012;
+    transition: 0.2s;
+}
+
+.recipe:hover {
+    transform: translateY(-5px);
+}
+
+.recipe .food {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.recipe h3 {
+    color: #ff477e;
+    margin-bottom: 8px;
+}
+
+.recipe p {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+
+/* ================= SHOPPING ================= */
+
+.shopping {
+    background: #dff7e8;
+    border-radius: 25px;
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+}
+
+.shopping label {
+    display: block;
+    padding: 12px;
+    background: white;
+    margin: 8px 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.shopping input {
+    margin-right: 8px;
+}
+
+.shopping input:checked + span {
+    text-decoration: line-through;
+    color: #999;
+}
+
+
+/* ================= STATS ================= */
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    background: white;
+    padding: 18px 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 15px #00000010;
+}
+
+.stat-number {
+    font-size: 25px;
+    color: #ff477e;
+    font-weight: bold;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    background: #ff477e;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 1000px) {
+
+    .planner {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .planner {
+        grid-template-columns: 1fr;
+    }
+
+    .recipes {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ================= POPUP ================= */
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0007;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.popup-box {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    animation: popup 0.2s ease;
+}
+
+@keyframes popup {
+
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+}
+
+.popup-box h2 {
+    color: #ff477e;
+    margin-bottom: 15px;
+}
+
+.close-button {
+    margin-top: 20px;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        🍓 MealPop
+    </div>
+
+    <nav>
+        <a href="#planner">📅 Planner</a>
+        <a href="#surprise">🎲 Surprise</a>
+        <a href="#recipes">🍳 Recipes</a>
+        <a href="#shopping">🛒 Shopping</a>
+    </nav>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<div class="hero">
+
+    <div class="hero-food">
+        🍓 🍕 🥞 🍝
+    </div>
+
+    <h1>MealPop</h1>
+
+    <p>
+        Plan it. Pick it. Eat it! ✨
+    </p>
+
+    <button onclick="goToPlanner()">
+        Start Planning 🍴
+    </button>
+
+</div>
+
+
+<!-- ================= PLANNER ================= -->
+
+<section id="planner">
+
+    <h2>📅 My Weekly Meal Plan</h2>
+
+    <div class="planner-controls">
+
+        <button onclick="savePlan()">
+            💾 Save My Plan
+        </button>
+
+        <button
+            class="secondary-button"
+            onclick="resetPlan()">
+            🔄 Reset
+        </button>
+
+    </div>
+
+    <div class="planner" id="plannerGrid"></div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-number" id="mealCount">
+                0
+            </div>
+
+            <div>
+                🍽️ Meals Planned
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number">
+                7
+            </div>
+
+            <div>
+                📅 Days
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SURPRISE ================= -->
+
+<section id="surprise">
+
+    <h2>🎲 Feeling Hungry?</h2>
+
+    <div class="surprise">
+
+        <h3>
+            Let MealPop choose for you!
+        </h3>
+
+        <div id="randomMeal">
+            🤔 What should I eat?
+        </div>
+
+        <button onclick="surpriseMeal()">
+            🎲 Surprise Me!
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= RECIPES ================= -->
+
+<section id="recipes">
+
+    <h2>🍳 Quick & Easy Recipes</h2>
+
+    <div class="recipes">
+
+
+        <div class="recipe">
+
+            <div class="food">
+                🍝
+            </div>
+
+            <h3>
+                Tomato Pasta
+            </h3>
+
+            <p>
+                ⏱️ 20 minutes
+            </p>
+
+            <button onclick="showRecipe('pasta')">
+                View Recipe
+            </button>
+
+        </div>
+
+
+        <div class="recipe">
+
+            <div class="food">
+                🥞
+            </div>
+
+            <h3>
+                Easy Pancakes
+            </h3>
+
+            <p>
+                ⏱️ 15 minutes
+            </p>
+
+            <button onclick="showRecipe('pancakes')">
+                View Recipe
+            </button>
+
+        </div>
+
+
+        <div class="recipe">
+
+            <div class="food">
+                🍚
+            </div>
+
+            <h3>
+                Fried Rice
+            </h3>
+
+            <p>
+                ⏱️ 25 minutes
+            </p>
+
+            <button onclick="showRecipe('rice')">
+                View Recipe
+            </button>
+
+        </div>
+
+
+        <div class="recipe">
+
+            <div class="food">
+                🌮
+            </div>
+
+            <h3>
+                Easy Tacos
+            </h3>
+
+            <p>
+                ⏱️ 20 minutes
+            </p>
+
+            <button onclick="showRecipe('tacos')">
+                View Recipe
+            </button>
+
+        </div>
+
+
+        <div class="recipe">
+
+            <div class="food">
+                🥪
+            </div>
+
+            <h3>
+                Chicken Sandwich
+            </h3>
+
+            <p>
+                ⏱️ 10 minutes
+            </p>
+
+            <button onclick="showRecipe('sandwich')">
+                View Recipe
+            </button>
+
+        </div>
+
+
+        <div class="recipe">
+
+            <div class="food">
+                🍓
+            </div>
+
+            <h3>
+                Fruit Yogurt
+            </h3>
+
+            <p>
+                ⏱️ 5 minutes
+            </p>
+
+            <button onclick="showRecipe('yogurt')">
+                View Recipe
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SHOPPING ================= -->
+
+<section id="shopping">
+
+    <h2>
+        🛒 Shopping List
+    </h2>
+
+    <div class="shopping">
+
+        <label>
+            <input type="checkbox">
+            <span>🍅 Tomatoes</span>
+        </label>
+
+        <label>
+            <input type="checkbox">
+            <span>🥚 Eggs</span>
+        </label>
+
+        <label>
+            <input type="checkbox">
+            <span>🍚 Rice</span>
+        </label>
+
+        <label>
+            <input type="checkbox">
+            <span>🥕 Carrots</span>
+        </label>
+
+        <label>
+            <input type="checkbox">
+            <span>🥛 Milk</span>
+        </label>
+
+        <label>
+            <input type="checkbox">
+            <span>🍓 Strawberries</span>
+        </label>
+
+        <label>
+            <input type="checkbox">
+            <span>🍝 Pasta</span>
+        </label>
+
+        <label>
+            <input type="checkbox">
+            <span>🍗 Chicken</span>
+        </label>
+
+    </div>
+
+</section>
+
+
+<!-- ================= POPUP ================= -->
+
+<div class="popup" id="recipePopup">
+
+    <div class="popup-box">
+
+        <h2 id="popupTitle">
+            Recipe
+        </h2>
+
+        <p id="popupText">
+            Recipe information
+        </p>
+
+        <button
+            class="close-button"
+            onclick="closePopup()">
+
+            Close ✕
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    🍓 MealPop © 2026
+
+    <br><br>
+
+    Plan smarter • Eat happier • Have fun! 💗
+
+</footer>
+
+
+<script>
+
+
+/* ==========================================
+   WEEKLY MEAL PLAN
+========================================== */
+
+
+const defaultPlan = {
+
+    Monday: [
+        "🥞 Pancakes",
+        "🍗 Chicken Rice",
+        "🍓 Yogurt"
+    ],
+
+    Tuesday: [
+        "🍳 Eggs & Toast",
+        "🍝 Pasta",
+        "🍎 Apple"
+    ],
+
+    Wednesday: [
+        "🥣 Cereal",
+        "🥪 Sandwich",
+        "🍌 Banana"
+    ],
+
+    Thursday: [
+        "🍓 Smoothie",
+        "🍚 Fried Rice",
+        "🍪 Cookies"
+    ],
+
+    Friday: [
+        "🥞 Waffles",
+        "🍕 Pizza",
+        "🍇 Grapes"
+    ],
+
+    Saturday: [
+        "🍳 Omelette",
+        "🍔 Burger",
+        "🍉 Watermelon"
+    ],
+
+    Sunday: [
+        "🥐 Croissant",
+        "🍜 Noodles",
+        "🍓 Strawberries"
+    ]
+
+};
+
+
+let mealPlan =
+    JSON.parse(localStorage.getItem("mealPlan"))
+    || JSON.parse(JSON.stringify(defaultPlan));
+
+
+const days = Object.keys(defaultPlan);
+
+
+/* ==========================================
+   DISPLAY PLANNER
+========================================== */
+
+
+function displayPlanner() {
+
+    const planner =
+        document.getElementById("plannerGrid");
+
+    planner.innerHTML = "";
+
+    let totalMeals = 0;
+
+
+    days.forEach(day => {
+
+        const dayBox =
+            document.createElement("div");
+
+        dayBox.className = "day";
+
+
+        const title =
+            document.createElement("h3");
+
+        title.innerText = day;
+
+        dayBox.appendChild(title);
+
+
+        mealPlan[day].forEach((meal, index) => {
+
+            totalMeals++;
+
+
+            const mealBox =
+                document.createElement("div");
+
+            mealBox.className = "meal";
+
+
+            const mealName =
+                document.createElement("span");
+
+            mealName.className = "meal-name";
+
+            mealName.innerText = meal;
+
+
+            /*
+               EDIT BUTTON
+            */
+
+            mealName.onclick = function() {
+
+                editMeal(day, index);
+
+            };
+
+
+            /*
+               DELETE BUTTON
+            */
+
+            const deleteButton =
+                document.createElement("button");
+
+            deleteButton.className =
+                "delete-meal";
+
+            deleteButton.innerText = "🗑️";
+
+
+            deleteButton.onclick =
+                function(event) {
+
+                    event.stopPropagation();
+
+                    deleteMeal(day, index);
+
+                };
+
+
+            mealBox.appendChild(mealName);
+
+            mealBox.appendChild(deleteButton);
+
+            dayBox.appendChild(mealBox);
+
+        });
+
+
+        /*
+           ADD MEAL BUTTON
+        */
+
+
+        const addButton =
+            document.createElement("div");
+
+        addButton.className =
+            "meal add-meal";
+
+        addButton.innerText =
+            "➕ Add meal";
+
+
+        addButton.onclick =
+            function() {
+
+                addMeal(day);
+
+            };
+
+
+        dayBox.appendChild(addButton);
+
+        planner.appendChild(dayBox);
+
+    });
+
+
+    document.getElementById("mealCount")
+        .innerText = totalMeals;
+
+}
+
+
+/* ==========================================
+   EDIT MEAL
+========================================== */
+
+
+function editMeal(day, index) {
+
+    const oldMeal =
+        mealPlan[day][index];
+
+
+    const newMeal =
+        prompt(
+            "✏️ Change your meal:",
+            oldMeal
+        );
+
+
+    if (
+        newMeal !== null &&
+        newMeal.trim() !== ""
+    ) {
+
+        mealPlan[day][index] =
+            newMeal.trim();
+
+        displayPlanner();
+
+    }
+
+}
+
+
+/* ==========================================
+   ADD MEAL
+========================================== */
+
+
+function addMeal(day) {
+
+    const newMeal =
+        prompt(
+            "🍴 What meal do you want to add?"
+        );
+
+
+    if (
+        newMeal !== null &&
+        newMeal.trim() !== ""
+    ) {
+
+        mealPlan[day].push(
+            newMeal.trim()
+        );
+
+        displayPlanner();
+
+    }
+
+}
+
+
+/* ==========================================
+   DELETE MEAL
+========================================== */
+
+
+function deleteMeal(day, index) {
+
+    const answer =
+        confirm(
+            "🗑️ Delete this meal?"
+        );
+
+
+    if (answer) {
+
+        mealPlan[day].splice(index, 1);
+
+        displayPlanner();
+
+    }
+
+}
+
+
+/* ==========================================
+   SAVE PLAN
+========================================== */
+
+
+function savePlan() {
+
+    localStorage.setItem(
+        "mealPlan",
+        JSON.stringify(mealPlan)
+    );
+
+
+    alert(
+        "💾 Your meal plan has been saved!"
+    );
+
+}
+
+
+/* ==========================================
+   RESET PLAN
+========================================== */
+
+
+function resetPlan() {
+
+    const answer =
+        confirm(
+            "🔄 Reset your whole weekly plan?"
+        );
+
+
+    if (answer) {
+
+        mealPlan =
+            JSON.parse(
+                JSON.stringify(defaultPlan)
+            );
+
+
+        localStorage.removeItem(
+            "mealPlan"
+        );
+
+
+        displayPlanner();
+
+
+        alert(
+            "✨ Your plan has been reset!"
+        );
+
+    }
+
+}
+
+
+/* ==========================================
+   SURPRISE ME
+========================================== */
+
+
+const meals = [
+
+    "🍝 Tomato Pasta",
+    "🍕 Veggie Pizza",
+    "🍗 Chicken Rice",
+    "🥞 Pancakes",
+    "🍜 Noodles",
+    "🥪 Chicken Sandwich",
+    "🍳 Omelette",
+    "🍚 Fried Rice",
+    "🌮 Tacos",
+    "🥗 Fresh Salad",
+    "🥑 Avocado Toast",
+    "🍓 Fruit Yogurt",
+    "🍔 Homemade Burger",
+    "🥗 Chicken Salad"
+
+];
+
+
+function surpriseMeal() {
+
+    const random =
+        Math.floor(
+            Math.random() * meals.length
+        );
+
+
+    document.getElementById(
+        "randomMeal"
+    ).innerText =
+        meals[random];
+
+}
+
+
+/* ==========================================
+   RECIPE POPUPS
+========================================== */
+
+
+function showRecipe(recipe) {
+
+    const title =
+        document.getElementById(
+            "popupTitle"
+        );
+
+    const text =
+        document.getElementById(
+            "popupText"
+        );
+
+
+    if (recipe === "pasta") {
+
+        title.innerText =
+            "🍝 Tomato Pasta";
+
+        text.innerHTML =
+            "🍅 Tomatoes<br>" +
+            "🍝 Pasta<br>" +
+            "🧄 Garlic<br>" +
+            "🧀 Cheese<br><br>" +
+            "Cook the pasta, make a simple " +
+            "tomato sauce, mix them together " +
+            "and enjoy!";
+
+    }
+
+
+    if (recipe === "pancakes") {
+
+        title.innerText =
+            "🥞 Easy Pancakes";
+
+        text.innerHTML =
+            "🌾 Flour<br>" +
+            "🥛 Milk<br>" +
+            "🥚 Egg<br>" +
+            "🍬 Sugar<br><br>" +
+            "Mix the ingredients together " +
+            "and cook the pancakes in a pan.";
+
+    }
+
+
+    if (recipe === "rice") {
+
+        title.innerText =
+            "🍚 Fried Rice";
+
+        text.innerHTML =
+            "🍚 Cooked rice<br>" +
+            "🥚 Egg<br>" +
+            "🥕 Carrots<br>" +
+            "🫛 Peas<br><br>" +
+            "Cook the vegetables and egg, " +
+            "then add the rice and mix.";
+
+    }
+
+
+    if (recipe === "tacos") {
+
+        title.innerText =
+            "🌮 Easy Tacos";
+
+        text.innerHTML =
+            "🌮 Taco shells<br>" +
+            "🍗 Chicken or beans<br>" +
+            "🥬 Lettuce<br>" +
+            "🧀 Cheese<br><br>" +
+            "Fill your taco shells with " +
+            "your favourite ingredients.";
+
+    }
+
+
+    if (recipe === "sandwich") {
+
+        title.innerText =
+            "🥪 Chicken Sandwich";
+
+        text.innerHTML =
+            "🍞 Bread<br>" +
+            "🍗 Chicken<br>" +
+            "🥬 Lettuce<br>" +
+            "🍅 Tomato<br><br>" +
+            "Put everything between two slices " +
+            "of bread and enjoy!";
+
+    }
+
+
+    if (recipe === "yogurt") {
+
+        title.innerText =
+            "🍓 Fruit Yogurt";
+
+        text.innerHTML =
+            "🥛 Yogurt<br>" +
+            "🍓 Strawberries<br>" +
+            "🍌 Banana<br>" +
+            "🍯 Honey<br><br>" +
+            "Mix everything together for a " +
+            "quick and easy snack.";
+
+    }
+
+
+    document.getElementById(
+        "recipePopup"
+    ).style.display = "flex";
+
+}
+
+
+/* ==========================================
+   CLOSE POPUP
+========================================== */
+
+
+function closePopup() {
+
+    document.getElementById(
+        "recipePopup"
+    ).style.display = "none";
+
+}
+
+
+/* ==========================================
+   START PLANNING
+========================================== */
+
+
+function goToPlanner() {
+
+    document.getElementById(
+        "planner"
+    ).scrollIntoView();
+
+}
+
+
+/* ==========================================
+   LOAD PLANNER
+========================================== */
+
+
+displayPlanner();
+
+</script>
+
+</body>
+</html>
